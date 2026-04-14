@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mini application Flask, conteneurisation, GitHub et README</title>
+<link rel="stylesheet" href="assets/style.css"/>
+<link rel="stylesheet" href="assets/print.css" media="print"/>
+</head>
+<body class="theme-powershell" id="top">
+<a class="back-to-top" href="#top" aria-label="Retour en haut">↑</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <section class="page-identity-strip page-identity-strip-topbar" aria-label="Informations principales de la leçon">
+      <article class="identity-card identity-card-person">
+        <div class="identity-media"><img src="img/anis.png" alt="Anis Ghaieb"/></div>
+        <div class="identity-copy">
+          <strong>Anis Ghaieb</strong>
+          <span>baniss2002@gmail.com</span>
+        </div>
+      </article>
+      <article class="identity-card identity-card-course">
+        <div class="identity-copy">
+          <strong>Mini application Flask et conteneurisation</strong>
+        </div>
+      </article>
+      <article class="identity-card identity-card-college">
+        <div class="identity-media identity-media-logo" aria-label="Collège Universel"><img src="img/college.png" alt="Collège Universel"/></div>
+        <div class="identity-copy">
+          <strong>Collège Universel</strong>
+          <span>Campus Montréal</span>
+        </div>
+      </article>
+    </section>
+  </div>
+</header>
+<main class="document document-powershell">
+  <header class="document-header document-header-hybrid">
+    <section class="hero-wrap hero-wrap-powershell hero-wrap-overlay" aria-label="Présentation de la leçon">
+      <div class="hero-image-box hero-image-box-overlay hero-image-box-triple">
+        <div class="hero-split-banner" aria-label="Visuel principal de la leçon">
+          <figure class="hero-split-item hero-split-side hero-split-left"><img src="img/icones2.png" alt="Icônes technologiques complémentaires à gauche"/></figure>
+          <figure class="hero-split-item hero-split-center"><img id="heroImage" src="img/bann-milieu.png" alt="Bannière centrale de la leçon sur la mini application Flask et la conteneurisation"/></figure>
+          <figure class="hero-split-item hero-split-side hero-split-right"><img src="img/icones1.png" alt="Icônes technologiques complémentaires à droite"/></figure>
+        </div>
+      </div>
+      <section class="hero-title-panel">
+        <p class="hero-kicker-badge">Leçon de consultation</p>
+        <h1 class="lesson-title-hybrid hero-title-overlay">Mini application Flask, conteneurisation, GitHub et README</h1>
+      </section>
+      <section class="lesson-intro-box lesson-intro-box-fullwidth">
+        <p class="lesson-subtitle-hybrid">Une mini application Flask permet de comprendre concrètement comment un projet Python devient un projet conteneurisé. Le travail ne s’arrête pas au code : il faut aussi préparer les dépendances, construire une image Docker, lancer un conteneur, expliquer les ports, puis organiser le projet pour qu’il soit partageable sur GitHub avec un README clair.</p>
+      </section>
+    </section>
+    <section class="document-overview" id="sommaire" aria-label="Vue d’ensemble de la leçon">
+      <div class="overview-panel">
+        <h2 class="overview-title">Table des matières</h2>
+        <nav class="toc-nav" aria-label="Table des matières de la leçon">
+          <ul class="toc-list"><li class="toc-item toc-level-1"><a class="toc-link" href="#partie-1">Comprendre le projet à réaliser</a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#partie-2">Préparer la base du projet</a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#partie-3">Créer une application Flask minimale</a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#partie-4">Déclarer les dépendances</a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#partie-5">Distinguer application, image et conteneur</a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#partie-6">Comprendre le rôle du Dockerfile</a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#partie-7">Rendre le service accessible</a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#partie-8">Organiser le projet avant GitHub</a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#partie-9">Comprendre le rôle de GitHub et du README</a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#partie-10">Séquence logique complète du travail</a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#partie-11">Erreurs fréquentes</a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#partie-12">À retenir</a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#partie-13">Questions de vérification</a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#partie-14">Petit exercice final</a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#qcm-final">QCM final de validation</a></li></ul>
+        </nav>
+      </div>
+      <div class="overview-panel">
+        <h2 class="overview-title">Objectifs de la leçon</h2>
+        <ul class="goal-list"><li>Expliquer ce qu’on conteneurise dans un projet Flask.</li><li>Distinguer l’application, l’image Docker et le conteneur.</li><li>Comprendre le rôle du Dockerfile.</li><li>Comprendre pourquoi le port 5000 doit être publié.</li><li>Organiser correctement les fichiers du projet.</li><li>Comprendre le rôle de GitHub dans un projet conteneurisé.</li><li>Rédiger un README simple pour construire, lancer et tester le projet.</li></ul>
+      </div>
+    </section>
+  </header>
+  <section class="part" id="partie-1">
+<div class="part-header"><h2 class="part-title">Comprendre le projet à réaliser</h2></div>
+<div class="part-body">
+<section class="section-block line-section">
+<h3 class="section-title">Pourquoi partir d’une mini application Flask</h3>
+<div class="section-body">
+<p>Pour parler de conteneurisation, il faut d’abord avoir quelque chose de simple à faire fonctionner. Une mini application Flask est un bon point de départ, car elle permet de voir clairement quatre éléments essentiels : le code de l’application, les dépendances Python, le port utilisé par le service web et le passage d’un projet local vers un conteneur.</p>
+</div>
+</section>
+<section class="section-block line-section">
+<h3 class="section-title">Ce que l’on conteneurise réellement</h3>
+<div class="section-body">
+<p>Dans ce type de projet, on ne conteneurise pas Flask tout seul. On conteneurise un ensemble complet : l’application Python, les bibliothèques nécessaires, les fichiers utiles à l’exécution et la façon de lancer le service. La conteneurisation prépare donc un environnement cohérent qui pourra fonctionner de la même manière sur plusieurs machines.</p>
+</div>
+</section>
+<section class="section-block line-section">
+<h3 class="section-title">Pourquoi cette approche est utile</h3>
+<div class="section-body">
+<p>Sans conteneurisation, un projet peut fonctionner sur une machine et échouer sur une autre. Les causes sont fréquentes : Flask absent, mauvaise version de Python, dépendances oubliées ou port mal indiqué. Docker réduit ce type de problème parce qu’il standardise l’environnement d’exécution.</p>
+<figure class="lesson-figure figure-wide"><img alt="Schéma de la chaîne logique du projet Flask conteneurisé" src="img-flask-conteneurisation/flux-projet-flask-conteneurise.png"/><figcaption>Repère visuel : du code Flask jusqu’au dépôt GitHub avec README.</figcaption></figure>
+</div>
+</section>
+</div>
+</section><section class="part" id="partie-2">
+<div class="part-header"><h2 class="part-title">Préparer la base du projet</h2></div>
+<div class="part-body">
+<section class="section-block line-section">
+<h3 class="section-title">Structure minimale du dossier</h3>
+<div class="section-body">
+<p>Avant de construire une image Docker, il faut déjà disposer d’un projet propre et lisible. Une structure simple suffit pour commencer.</p>
+<section class="syntax-card"><h4>Arborescence de départ</h4><pre data-help-title="Structure minimale du projet" data-help-role="Ce bloc montre les cinq fichiers de base à préparer avant de construire l’image Docker.">mini-api-flask/
+├── app.py
+├── requirements.txt
+├── Dockerfile
+├── README.md
+└── .gitignore</pre></section>
+<figure class="lesson-figure figure-medium"><img alt="Schéma de la structure minimale du dossier mini-api-flask" src="img-flask-conteneurisation/structure-mini-api-flask.png"/><figcaption>Repère visuel : structure minimale du projet et rôle des fichiers.</figcaption></figure>
+</div>
+</section>
+<section class="section-block line-section">
+<h3 class="section-title">Rôle de chaque fichier</h3>
+<div class="section-body">
+<div class="table-wrap"><table><thead><tr><th>Fichier</th><th>Rôle principal</th></tr></thead><tbody><tr><td><strong>app.py</strong></td><td>Contient le code de l’application web.</td></tr><tr><td><strong>requirements.txt</strong></td><td>Annonce les dépendances Python à installer.</td></tr><tr><td><strong>Dockerfile</strong></td><td>Contient les instructions de construction de l’image.</td></tr><tr><td><strong>README.md</strong></td><td>Explique comment comprendre, construire, lancer et tester le projet.</td></tr><tr><td><strong>.gitignore</strong></td><td>Évite d’envoyer dans le dépôt des fichiers inutiles ou temporaires.</td></tr></tbody></table></div>
+<div class="callout spaced-block lesson-callout"><strong>Remarque importante :</strong> une structure claire aide à comprendre le projet, à le corriger plus facilement et à le relancer sans perdre de temps.</div>
+</div>
+</section>
+</div>
+</section><section class="part" id="partie-3">
+<div class="part-header"><h2 class="part-title">Créer une application Flask minimale</h2></div>
+<div class="part-body">
+<section class="section-block line-section">
+<h3 class="section-title">Code de départ</h3>
+<div class="section-body">
+<section class="snippet-embed"><section class="code-window theme-python" data-help-title="Code de départ de la mini application Flask" data-help-role="Ce bloc contient le code Python minimal utilisé dans la leçon pour montrer comment une petite application Flask devient la base du projet conteneurisé.">
+<div class="window-header">
+<div class="window-controls"><span></span><span></span><span></span></div>
+<div class="window-title">app.py</div>
+</div>
+<div class="code-body">
+<div class="terminal-intro">Fichier Python — code de départ</div>
+<div class="code-content">
+<div class="line" data-help-title="Import des composants Flask" data-help-role="Cette ligne charge Flask pour créer l’application web et jsonify pour renvoyer une réponse JSON sur la route /status."><span class="line-no">1</span><span class="line-text"><span class="py-keyword">from</span> <span class="py-default">flask</span> <span class="py-keyword">import</span> <span class="py-default">Flask</span><span class="py-operator">,</span> <span class="py-default">jsonify</span></span></div><div class="line" data-help-title="Création de l’application" data-help-role="Cette ligne crée l’objet principal de l’application Flask qui recevra ensuite les routes du service."><span class="line-no">2</span><span class="line-text"><span class="py-default">app</span> <span class="py-operator">=</span> <span class="py-default">Flask</span><span class="py-operator">(</span><span class="py-default">__name__</span><span class="py-operator">)</span></span></div><div class="line" data-help-title="Déclaration de la route principale" data-help-role="Cette ligne associe la fonction suivante à l’adresse / afin de répondre quand on ouvre la racine du service."><span class="line-no">3</span><span class="line-text"><span class="py-operator">@</span><span class="py-default">app</span><span class="py-operator">.</span><span class="py-default">route</span><span class="py-operator">(</span><span class="py-string">"/"</span><span class="py-operator">)</span></span></div><div class="line" data-help-title="Fonction de réponse pour /" data-help-role="Cette fonction sera exécutée quand un client appellera la route principale du service."><span class="line-no">4</span><span class="line-text"><span class="py-keyword">def</span> <span class="py-function">accueil</span><span class="py-operator">():</span></span></div><div class="line" data-help-title="Message retourné par la route /" data-help-role="Cette ligne renvoie un texte simple pour confirmer que l’application Flask répond correctement."><span class="line-no">5</span><span class="line-text indent-1"><span class="py-keyword">return</span> <span class="py-string">"Bienvenue dans la mini API Flask"</span></span></div><div class="line" data-help-title="Déclaration de la route /status" data-help-role="Cette ligne prépare une seconde route utile pour renvoyer un état du service au format structuré."><span class="line-no">6</span><span class="line-text"><span class="py-operator">@</span><span class="py-default">app</span><span class="py-operator">.</span><span class="py-default">route</span><span class="py-operator">(</span><span class="py-string">"/status"</span><span class="py-operator">)</span></span></div><div class="line" data-help-title="Fonction de réponse pour /status" data-help-role="Cette fonction définit le traitement exécuté quand on appelle la route /status."><span class="line-no">7</span><span class="line-text"><span class="py-keyword">def</span> <span class="py-function">status</span><span class="py-operator">():</span></span></div><div class="line" data-help-title="Réponse JSON" data-help-role="Cette ligne renvoie un objet JSON simple pour montrer qu’une route Flask peut fournir des données structurées."><span class="line-no">8</span><span class="line-text indent-1"><span class="py-keyword">return</span> <span class="py-default">jsonify</span><span class="py-operator">({</span><span class="py-string">"etat"</span><span class="py-operator">:</span> <span class="py-string">"ok"</span><span class="py-operator">,</span> <span class="py-string">"service"</span><span class="py-operator">:</span> <span class="py-string">"flask"</span><span class="py-operator">})</span></span></div><div class="line" data-help-title="Point d’entrée local du script" data-help-role="Cette condition permet de lancer directement le serveur quand le fichier app.py est exécuté comme programme principal."><span class="line-no">9</span><span class="line-text"><span class="py-keyword">if</span> <span class="py-default">__name__</span> <span class="py-operator">==</span> <span class="py-string">"__main__"</span><span class="py-operator">:</span></span></div><div class="line" data-help-title="Lancement du service Flask" data-help-role="Cette ligne démarre l’application sur toutes les interfaces réseau du conteneur et sur le port 5000."><span class="line-no">10</span><span class="line-text indent-1"><span class="py-default">app</span><span class="py-operator">.</span><span class="py-default">run</span><span class="py-operator">(</span><span class="py-default">host</span><span class="py-operator">=</span><span class="py-string">"0.0.0.0"</span><span class="py-operator">,</span> <span class="py-default">port</span><span class="py-operator">=</span><span class="py-number">5000</span><span class="py-operator">)</span></span></div>
+</div>
+</div>
+</section></section>
+</div>
+</section>
+<section class="section-block line-section">
+<h3 class="section-title">Ce que montre ce code</h3>
+<div class="section-body">
+<p>Ce code est volontairement petit, mais il permet déjà de comprendre plusieurs idées importantes.</p>
+<ul>
+<li>La route <strong>/</strong> renvoie un message simple.</li>
+<li>La route <strong>/status</strong> renvoie une réponse JSON, c’est-à-dire des données structurées souvent utilisées dans les API.</li>
+<li><strong>host=&quot;0.0.0.0&quot;</strong> indique que l’application doit écouter sur toutes les interfaces réseau du conteneur. Cette précision est importante pour rendre le service accessible depuis l’extérieur du conteneur.</li>
+<li><strong>port=5000</strong> indique le port sur lequel Flask écoute.</li>
+</ul>
+<div class="callout spaced-block final-callout"><strong>Conseil utile :</strong> quand un service web doit être lancé dans un conteneur, il faut toujours vérifier deux choses : l’adresse d’écoute et le port utilisé.</div>
+</div>
+</section>
+</div>
+</section><section class="part" id="partie-4">
+<div class="part-header"><h2 class="part-title">Déclarer les dépendances</h2></div>
+<div class="part-body">
+<section class="section-block line-section">
+<h3 class="section-title">Le rôle de requirements.txt</h3>
+<div class="section-body">
+<p>Dans un projet Python conteneurisé, l’image Docker doit savoir quelles bibliothèques installer. Le fichier <strong>requirements.txt</strong> sert précisément à cela.</p>
+<section class="syntax-card"><h4>Contenu minimal de requirements.txt</h4><pre data-help-title="Dépendance Python déclarée" data-help-role="Ce bloc montre la dépendance minimale à déclarer pour que l’image installe Flask pendant sa construction.">Flask</pre></section>
+</div>
+</section>
+<section class="section-block line-section">
+<h3 class="section-title">Pourquoi ce fichier est indispensable</h3>
+<div class="section-body">
+<p>Lors de la construction de l’image, Docker lit le Dockerfile. Dans ce fichier, on indiquera à Docker de copier <strong>requirements.txt</strong> puis d’installer les dépendances. Ce fichier n’est donc pas seulement utile pour Python : il fait directement partie de la logique de conteneurisation.</p>
+</div>
+</section>
+</div>
+</section><section class="part" id="partie-5">
+<div class="part-header"><h2 class="part-title">Distinguer application, image et conteneur</h2></div>
+<div class="part-body">
+<section class="section-block line-section">
+<h3 class="section-title">Trois éléments à ne pas confondre</h3>
+<div class="section-body">
+<div class="table-wrap"><table><thead><tr><th>Élément</th><th>Ce que c’est</th></tr></thead><tbody><tr><td><strong>Application</strong></td><td>Le code du projet, par exemple <strong>app.py</strong>.</td></tr><tr><td><strong>Image Docker</strong></td><td>Le modèle construit à partir du Dockerfile. Elle contient le projet et ce qu’il faut pour l’exécuter.</td></tr><tr><td><strong>Conteneur</strong></td><td>L’exécution réelle d’une image.</td></tr></tbody></table></div>
+<figure class="lesson-figure figure-wide"><img alt="Schéma comparant application, image Docker et conteneur" src="img-flask-conteneurisation/application-image-conteneur.png"/><figcaption>Repère visuel : ne pas confondre le code, le modèle préparé et l’instance en exécution.</figcaption></figure>
+</div>
+</section>
+<section class="section-block line-section">
+<h3 class="section-title">Comparaison simple</h3>
+<div class="section-body">
+<p>On peut retenir l’idée suivante : l’application est le contenu à faire fonctionner, l’image est le modèle préparé et le conteneur est le projet en marche.</p>
+<div class="callout spaced-block warning-callout"><strong>Erreur fréquente :</strong> dire « j’ai lancé mon image ». En réalité, on construit une image, puis on lance un conteneur à partir de cette image.</div>
+</div>
+</section>
+<section class="section-block line-section">
+<h3 class="section-title">Séquence logique à mémoriser</h3>
+<div class="section-body">
+<ol>
+<li>On prépare les fichiers.</li>
+<li>On construit l’image.</li>
+<li>On lance un conteneur à partir de l’image.</li>
+<li>On teste le service.</li>
+</ol>
+</div>
+</section>
+</div>
+</section><section class="part" id="partie-6">
+<div class="part-header"><h2 class="part-title">Comprendre le rôle du Dockerfile</h2></div>
+<div class="part-body">
+<section class="section-block line-section">
+<h3 class="section-title">Définition</h3>
+<div class="section-body">
+<p>Le Dockerfile est un fichier d’instructions. Il indique à Docker comment construire une image exécutable et reproductible à partir du projet local.</p>
+</div>
+</section>
+<section class="section-block line-section">
+<h3 class="section-title">Exemple simple de Dockerfile</h3>
+<div class="section-body">
+<section class="syntax-card"><h4>Exemple de Dockerfile</h4><pre data-help-title="Exemple de Dockerfile complet" data-help-role="Ce bloc présente les instructions Docker essentielles pour transformer le projet Flask local en image exécutable.">FROM python:3.11-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY app.py .
+EXPOSE 5000
+CMD [&quot;python&quot;, &quot;app.py&quot;]</pre></section>
+<figure class="lesson-figure figure-medium"><img alt="Schéma des étapes de construction d’une image Docker à partir du Dockerfile" src="img-flask-conteneurisation/construction-image-dockerfile.png"/><figcaption>Repère visuel : les instructions du Dockerfile s’enchaînent pour produire une image prête à lancer.</figcaption></figure>
+</div>
+</section>
+<section class="section-block line-section">
+<h3 class="section-title">Explication ligne par ligne</h3>
+<div class="section-body">
+<ul>
+<li><strong>FROM python:3.11-slim</strong> : choisit une image de base Python légère.</li>
+<li><strong>WORKDIR /app</strong> : définit le dossier de travail dans l’image.</li>
+<li><strong>COPY requirements.txt .</strong> : copie la liste des dépendances.</li>
+<li><strong>RUN pip install --no-cache-dir -r requirements.txt</strong> : installe Flask dans l’image.</li>
+<li><strong>COPY app.py .</strong> : ajoute le code de l’application.</li>
+<li><strong>EXPOSE 5000</strong> : annonce le port utilisé par le service.</li>
+<li><strong>CMD ["python", "app.py"]</strong> : définit la commande de démarrage du conteneur.</li>
+</ul>
+<div class="callout spaced-block final-callout"><strong>À retenir :</strong> le Dockerfile traduit la préparation du projet en étapes de construction Docker.</div>
+</div>
+</section>
+</div>
+</section><section class="part" id="partie-7">
+<div class="part-header"><h2 class="part-title">Rendre le service accessible</h2></div>
+<div class="part-body">
+<section class="section-block line-section">
+<h3 class="section-title">Pourquoi parler des ports</h3>
+<div class="section-body">
+<p>Une application Flask n’affiche pas simplement un message dans le terminal. Elle attend des connexions réseau sur un port. Ici, ce port est <strong>5000</strong>.</p>
+</div>
+</section>
+<section class="section-block line-section">
+<h3 class="section-title">Publier le port lors du lancement</h3>
+<div class="section-body">
+<p>Quand on lance le conteneur, il faut relier le port interne du conteneur à un port de la machine hôte.</p>
+<section class="syntax-card"><h4>Commande de lancement</h4><pre data-help-title="Commande docker run avec publication de port" data-help-role="Ce bloc montre la commande utilisée pour lancer le conteneur et publier le port 5000 vers la machine hôte.">docker run --name api1 -p 5000:5000 mini-api-flask</pre></section>
+<figure class="lesson-figure figure-wide"><img alt="Schéma de publication du port 5000 entre la machine hôte et le conteneur" src="img-flask-conteneurisation/publication-port-5000.png"/><figcaption>Repère visuel : le premier 5000 est celui de la machine hôte et le second celui du conteneur.</figcaption></figure>
+</div>
+</section>
+<section class="section-block line-section">
+<h3 class="section-title">Comment lire cette commande</h3>
+<div class="section-body">
+<ul>
+<li>Le premier <strong>5000</strong> correspond à la machine hôte.</li>
+<li>Le second <strong>5000</strong> correspond au conteneur.</li>
+</ul>
+<div class="callout spaced-block warning-callout"><strong>Erreur fréquente :</strong> si le port n’est pas publié correctement, l’application peut fonctionner à l’intérieur du conteneur tout en semblant inaccessible depuis le navigateur.</div>
+</div>
+</section>
+</div>
+</section><section class="part" id="partie-8">
+<div class="part-header"><h2 class="part-title">Organiser le projet avant GitHub</h2></div>
+<div class="part-body">
+<section class="section-block line-section">
+<h3 class="section-title">Pourquoi la structure compte</h3>
+<div class="section-body">
+<p>Un projet conteneurisé doit être clair avant même d’être publié. Une structure propre aide à comprendre le projet, à construire l’image, à reprendre le travail plus tard et à corriger plus facilement.</p>
+</div>
+</section>
+<section class="section-block line-section">
+<h3 class="section-title">Bonnes pratiques simples</h3>
+<div class="section-body">
+<ul>
+<li>Le projet doit porter un nom clair.</li>
+<li>Il doit contenir les fichiers essentiels.</li>
+<li>Il doit éviter les fichiers inutiles.</li>
+<li>Il doit utiliser des noms cohérents.</li>
+<li>Il doit rester simple à lire.</li>
+</ul>
+</div>
+</section>
+</div>
+</section><section class="part" id="partie-9">
+<div class="part-header"><h2 class="part-title">Comprendre le rôle de GitHub et du README</h2></div>
+<div class="part-body">
+<section class="section-block line-section">
+<h3 class="section-title">Pourquoi GitHub est utile</h3>
+<div class="section-body">
+<p>GitHub ne sert pas seulement à déposer des fichiers. Dans un projet Docker, GitHub permet de centraliser le code, de conserver le Dockerfile, de publier le README, de partager le travail et de permettre à une autre personne de reprendre le projet.</p>
+</div>
+</section>
+<section class="section-block line-section">
+<h3 class="section-title">Pourquoi le README est indispensable</h3>
+<div class="section-body">
+<p>Le README explique comment comprendre et relancer le projet. Dans un projet conteneurisé, il doit au minimum répondre à six questions : de quoi s’agit-il, quels fichiers sont importants, comment construire l’image, comment lancer le conteneur, quel port utiliser et comment tester le résultat.</p>
+<figure class="lesson-figure figure-wide"><img alt="Schéma du rôle de GitHub et du README pour reprendre un projet conteneurisé" src="img-flask-conteneurisation/github-readme-reproductibilite.png"/><figcaption>Repère visuel : GitHub centralise les fichiers et le README explique comment reconstruire puis relancer le projet.</figcaption></figure>
+</div>
+</section>
+<section class="section-block line-section">
+<h3 class="section-title">Exemple simple de README</h3>
+<div class="section-body">
+<section class="syntax-card"><h4>README.md minimal</h4><pre data-help-title="Exemple de README minimal" data-help-role="Ce bloc montre un README simple qui décrit le projet, indique les fichiers utiles et explique comment construire, lancer puis tester le service."># mini API Flask conteneurisée
+## Description
+Petite application Flask conteneurisée avec Docker.
+## Fichiers du projet
+- app.py
+- requirements.txt
+- Dockerfile
+## Construire l’image
+docker build -t mini-api-flask .
+## Lancer le conteneur
+docker run --name api1 -p 5000:5000 mini-api-flask
+## Test
+Ouvrir : http://localhost:5000</pre></section>
+<div class="callout spaced-block lesson-callout"><strong>Remarque importante :</strong> même très simple, un bon README montre déjà comment construire l’image, lancer le conteneur et tester le service.</div>
+</div>
+</section>
+</div>
+</section><section class="part" id="partie-10">
+<div class="part-header"><h2 class="part-title">Séquence logique complète du travail</h2></div>
+<div class="part-body">
+<section class="section-block line-section">
+<h3 class="section-title">Ordre à retenir</h3>
+<div class="section-body">
+<ol>
+<li>Créer l’application Flask.</li>
+<li>Déclarer les dépendances.</li>
+<li>Préparer le Dockerfile.</li>
+<li>Construire l’image Docker.</li>
+<li>Lancer le conteneur.</li>
+<li>Tester le service avec le bon port.</li>
+<li>Organiser le projet.</li>
+<li>Préparer GitHub.</li>
+<li>Rédiger le README de déploiement.</li>
+</ol>
+<div class="callout spaced-block final-callout"><strong>Conseil utile :</strong> GitHub et le README ne sont pas séparés de la conteneurisation. Ils prolongent la logique du projet en le rendant partageable et reproductible.</div>
+</div>
+</section>
+</div>
+</section><section class="part" id="partie-11">
+<div class="part-header"><h2 class="part-title">Erreurs fréquentes</h2></div>
+<div class="part-body">
+<section class="section-block line-section">
+<h3 class="section-title">Les pièges classiques à éviter</h3>
+<div class="section-body">
+<section class="subsection-block">
+<h4 class="subsection-title">Confusion entre image et conteneur</h4>
+<div class="subsection-body"><p>Construire une image et lancer un conteneur sont deux actions différentes.</p></div>
+</section>
+<section class="subsection-block">
+<h4 class="subsection-title">Oubli des dépendances</h4>
+<div class="subsection-body"><p>Le code fonctionne peut-être localement, mais sans <strong>requirements.txt</strong>, l’image Docker ne saura pas quoi installer.</p></div>
+</section>
+<section class="subsection-block">
+<h4 class="subsection-title">Dockerfile incomplet</h4>
+<div class="subsection-body"><p>Le projet existe, mais rien ne permet encore de construire correctement une image exécutable.</p></div>
+</section>
+<section class="subsection-block">
+<h4 class="subsection-title">Port non expliqué</h4>
+<div class="subsection-body"><p>L’application fonctionne, mais l’utilisateur ne sait pas comment y accéder depuis la machine hôte.</p></div>
+</section>
+<section class="subsection-block">
+<h4 class="subsection-title">README trop vague</h4>
+<div class="subsection-body"><p>Un README utile ne se contente pas de décrire le projet. Il doit aussi expliquer comment le relancer.</p></div>
+</section>
+</div>
+</section>
+</div>
+</section><section class="part" id="partie-12">
+<div class="part-header"><h2 class="part-title">À retenir</h2></div>
+<div class="part-body">
+<section class="section-block line-section">
+<h3 class="section-title">Mini synthèse finale</h3>
+<div class="section-body">
+<div class="callout final-callout">
+<p><strong>Une mini application Flask</strong> peut servir de base à un vrai projet conteneurisé.</p>
+<p>Le projet devient réellement conteneurisé quand on ajoute les dépendances, le Dockerfile, la logique de construction de l’image, la logique de lancement du conteneur, l’explication des ports et une documentation claire de déploiement.</p>
+<p>GitHub et le README transforment ensuite ce travail en projet propre, partageable, reproductible et plus facile à corriger.</p>
+</div>
+</div>
+</section>
+</div>
+</section><section class="part" id="partie-13">
+<div class="part-header"><h2 class="part-title">Questions de vérification</h2></div>
+<div class="part-body">
+<section class="section-block line-section">
+<h3 class="section-title">Vérifie ta compréhension</h3>
+<div class="section-body">
+<ul class="summary-list">
+<li>Que conteneurise-t-on exactement dans un projet Flask ?</li>
+<li>Quelle est la différence entre l’application, l’image et le conteneur ?</li>
+<li>Quel est le rôle du Dockerfile ?</li>
+<li>Pourquoi faut-il déclarer les dépendances dans <strong>requirements.txt</strong> ?</li>
+<li>Pourquoi le port 5000 doit-il être expliqué ?</li>
+<li>Quel est le rôle de GitHub dans ce projet ?</li>
+<li>Pourquoi le README fait-il partie de la logique de déploiement ?</li>
+</ul>
+</div>
+</section>
+</div>
+</section><section class="part" id="partie-14">
+<div class="part-header"><h2 class="part-title">Petit exercice final</h2></div>
+<div class="part-body">
+<section class="section-block line-section">
+<h3 class="section-title">À faire</h3>
+<div class="section-body">
+<p>Prépare sur papier ou dans un éditeur de texte les cinq fichiers suivants : <strong>app.py</strong>, <strong>requirements.txt</strong>, <strong>Dockerfile</strong>, <strong>README.md</strong> et <strong>.gitignore</strong>. Ensuite, écris les deux commandes qui permettront de construire l’image puis de lancer le conteneur. Termine en notant l’adresse exacte à ouvrir dans le navigateur pour tester le service.</p>
+</div>
+</section>
+</div>
+</section>
+  <section class="card qcm-card" id="qcm-final">
+    <h2>QCM final de validation</h2>
+    <p class="qcm-access-note">Utilise la touche Tab pour parcourir les choix puis valide avec le bouton final.</p>
+    <p class="qcm-intro">Réponds aux 10 questions ci-dessous, puis valide l’ensemble avec le bouton final. La réussite est obtenue à partir de <strong>6 bonnes réponses sur 10</strong>.</p>
+    <div id="qcmFinal">
+      <div class="qcm-form qcm-block"><article class="qcm-question" data-correct="c" data-hint="Relis la partie qui explique ce que l’on conteneurise réellement dans le projet Flask.">
+<h3 class="qcm-question-title">Question 1 — Que conteneurise-t-on réellement dans ce type de projet ?</h3>
+<div class="qcm-options"><label class="qcm-option" for="q1-a">
+<input id="q1-a" name="q1" type="radio" value="a"/>
+<span>Seulement Flask installé localement.</span>
+</label><label class="qcm-option" for="q1-b">
+<input id="q1-b" name="q1" type="radio" value="b"/>
+<span>Uniquement le port 5000 de la machine hôte.</span>
+</label><label class="qcm-option" for="q1-c">
+<input id="q1-c" name="q1" type="radio" value="c"/>
+<span>L’application, ses dépendances, les fichiers utiles et la façon de lancer le service.</span>
+</label><label class="qcm-option" for="q1-d">
+<input id="q1-d" name="q1" type="radio" value="d"/>
+<span>Seulement le dépôt GitHub sans le code.</span>
+</label></div>
+</article><article class="qcm-question" data-correct="b" data-hint="Revois la partie de comparaison entre application, image Docker et conteneur.">
+<h3 class="qcm-question-title">Question 2 — Quelle phrase distingue correctement l’application, l’image et le conteneur ?</h3>
+<div class="qcm-options"><label class="qcm-option" for="q2-a">
+<input id="q2-a" name="q2" type="radio" value="a"/>
+<span>L’application est le dépôt, l’image est le navigateur et le conteneur est le README.</span>
+</label><label class="qcm-option" for="q2-b">
+<input id="q2-b" name="q2" type="radio" value="b"/>
+<span>L’application est le code, l’image est le modèle préparé et le conteneur est l’instance en exécution.</span>
+</label><label class="qcm-option" for="q2-c">
+<input id="q2-c" name="q2" type="radio" value="c"/>
+<span>L’application est toujours le conteneur et l’image est facultative.</span>
+</label><label class="qcm-option" for="q2-d">
+<input id="q2-d" name="q2" type="radio" value="d"/>
+<span>L’image est le code brut et le conteneur est le Dockerfile.</span>
+</label></div>
+</article><article class="qcm-question" data-correct="d" data-hint="Relis la section sur les dépendances et le rôle de requirements.txt.">
+<h3 class="qcm-question-title">Question 3 — Quel fichier annonce les dépendances Python à installer ?</h3>
+<div class="qcm-options"><label class="qcm-option" for="q3-a">
+<input id="q3-a" name="q3" type="radio" value="a"/>
+<span>README.md</span>
+</label><label class="qcm-option" for="q3-b">
+<input id="q3-b" name="q3" type="radio" value="b"/>
+<span>.gitignore</span>
+</label><label class="qcm-option" for="q3-c">
+<input id="q3-c" name="q3" type="radio" value="c"/>
+<span>app.py</span>
+</label><label class="qcm-option" for="q3-d">
+<input id="q3-d" name="q3" type="radio" value="d"/>
+<span>requirements.txt</span>
+</label></div>
+</article><article class="qcm-question" data-correct="b" data-hint="Reprends la définition du Dockerfile dans la leçon.">
+<h3 class="qcm-question-title">Question 4 — Quel est le rôle principal du Dockerfile ?</h3>
+<div class="qcm-options"><label class="qcm-option" for="q4-a">
+<input id="q4-a" name="q4" type="radio" value="a"/>
+<span>Expliquer le projet à une autre personne.</span>
+</label><label class="qcm-option" for="q4-b">
+<input id="q4-b" name="q4" type="radio" value="b"/>
+<span>Indiquer à Docker comment construire une image exécutable à partir du projet.</span>
+</label><label class="qcm-option" for="q4-c">
+<input id="q4-c" name="q4" type="radio" value="c"/>
+<span>Remplacer GitHub pour partager les fichiers.</span>
+</label><label class="qcm-option" for="q4-d">
+<input id="q4-d" name="q4" type="radio" value="d"/>
+<span>Servir uniquement à stocker les variables Python.</span>
+</label></div>
+</article><article class="qcm-question" data-correct="c" data-hint="Relis l’explication ligne par ligne du Dockerfile.">
+<h3 class="qcm-question-title">Question 5 — Que signifie la ligne EXPOSE 5000 dans le Dockerfile présenté ?</h3>
+<div class="qcm-options"><label class="qcm-option" for="q5-a">
+<input id="q5-a" name="q5" type="radio" value="a"/>
+<span>Elle installe Flask sur la machine hôte.</span>
+</label><label class="qcm-option" for="q5-b">
+<input id="q5-b" name="q5" type="radio" value="b"/>
+<span>Elle supprime le besoin de publier le port au lancement.</span>
+</label><label class="qcm-option" for="q5-c">
+<input id="q5-c" name="q5" type="radio" value="c"/>
+<span>Elle annonce le port utilisé par le service dans le conteneur.</span>
+</label><label class="qcm-option" for="q5-d">
+<input id="q5-d" name="q5" type="radio" value="d"/>
+<span>Elle renomme le conteneur api1.</span>
+</label></div>
+</article><article class="qcm-question" data-correct="b" data-hint="Relis la partie sur la publication du port.">
+<h3 class="qcm-question-title">Question 6 — Dans la commande docker run --name api1 -p 5000:5000 mini-api-flask, à quoi correspond le premier 5000 ?</h3>
+<div class="qcm-options"><label class="qcm-option" for="q6-a">
+<input id="q6-a" name="q6" type="radio" value="a"/>
+<span>Au Dockerfile.</span>
+</label><label class="qcm-option" for="q6-b">
+<input id="q6-b" name="q6" type="radio" value="b"/>
+<span>À la machine hôte.</span>
+</label><label class="qcm-option" for="q6-c">
+<input id="q6-c" name="q6" type="radio" value="c"/>
+<span>À la route /status.</span>
+</label><label class="qcm-option" for="q6-d">
+<input id="q6-d" name="q6" type="radio" value="d"/>
+<span>Au nom du conteneur.</span>
+</label></div>
+</article><article class="qcm-question" data-correct="a" data-hint="Revois les explications données juste après le code Python de départ.">
+<h3 class="qcm-question-title">Question 7 — Pourquoi host=&quot;0.0.0.0&quot; est-il important dans app.py ?</h3>
+<div class="qcm-options"><label class="qcm-option" for="q7-a">
+<input id="q7-a" name="q7" type="radio" value="a"/>
+<span>Parce qu’il permet au service d’écouter sur toutes les interfaces réseau du conteneur.</span>
+</label><label class="qcm-option" for="q7-b">
+<input id="q7-b" name="q7" type="radio" value="b"/>
+<span>Parce qu’il transforme automatiquement l’application en image Docker.</span>
+</label><label class="qcm-option" for="q7-c">
+<input id="q7-c" name="q7" type="radio" value="c"/>
+<span>Parce qu’il remplace la publication du port.</span>
+</label><label class="qcm-option" for="q7-d">
+<input id="q7-d" name="q7" type="radio" value="d"/>
+<span>Parce qu’il stocke les dépendances dans requirements.txt.</span>
+</label></div>
+</article><article class="qcm-question" data-correct="b" data-hint="Relis la section sur le rôle de GitHub dans un projet Docker.">
+<h3 class="qcm-question-title">Question 8 — Quel est l’intérêt principal de GitHub dans ce projet ?</h3>
+<div class="qcm-options"><label class="qcm-option" for="q8-a">
+<input id="q8-a" name="q8" type="radio" value="a"/>
+<span>Changer automatiquement le port 5000.</span>
+</label><label class="qcm-option" for="q8-b">
+<input id="q8-b" name="q8" type="radio" value="b"/>
+<span>Centraliser le code, le Dockerfile et le README pour partager puis reprendre le projet.</span>
+</label><label class="qcm-option" for="q8-c">
+<input id="q8-c" name="q8" type="radio" value="c"/>
+<span>Installer Flask sans Docker.</span>
+</label><label class="qcm-option" for="q8-d">
+<input id="q8-d" name="q8" type="radio" value="d"/>
+<span>Remplacer le conteneur pendant l’exécution.</span>
+</label></div>
+</article><article class="qcm-question" data-correct="a" data-hint="Relis la partie sur le README et les informations minimales qu’il doit contenir.">
+<h3 class="qcm-question-title">Question 9 — Pourquoi le README fait-il partie de la logique de déploiement ?</h3>
+<div class="qcm-options"><label class="qcm-option" for="q9-a">
+<input id="q9-a" name="q9" type="radio" value="a"/>
+<span>Parce qu’il explique comment comprendre, construire, lancer et tester le projet.</span>
+</label><label class="qcm-option" for="q9-b">
+<input id="q9-b" name="q9" type="radio" value="b"/>
+<span>Parce qu’il remplace requirements.txt.</span>
+</label><label class="qcm-option" for="q9-c">
+<input id="q9-c" name="q9" type="radio" value="c"/>
+<span>Parce qu’il publie le port à la place de docker run.</span>
+</label><label class="qcm-option" for="q9-d">
+<input id="q9-d" name="q9" type="radio" value="d"/>
+<span>Parce qu’il contient toujours le code Python complet.</span>
+</label></div>
+</article><article class="qcm-question" data-correct="b" data-hint="Reprends la séquence logique complète du travail.">
+<h3 class="qcm-question-title">Question 10 — Quelle séquence logique est correcte dans cette leçon ?</h3>
+<div class="qcm-options"><label class="qcm-option" for="q10-a">
+<input id="q10-a" name="q10" type="radio" value="a"/>
+<span>Lancer le conteneur, puis écrire app.py, puis créer le README.</span>
+</label><label class="qcm-option" for="q10-b">
+<input id="q10-b" name="q10" type="radio" value="b"/>
+<span>Créer l’application, déclarer les dépendances, préparer le Dockerfile, construire l’image, lancer le conteneur, tester le service.</span>
+</label><label class="qcm-option" for="q10-c">
+<input id="q10-c" name="q10" type="radio" value="c"/>
+<span>Créer GitHub, puis publier le port, puis choisir Python.</span>
+</label><label class="qcm-option" for="q10-d">
+<input id="q10-d" name="q10" type="radio" value="d"/>
+<span>Écrire seulement le README, puis exécuter Docker sans image.</span>
+</label></div>
+</article></div>
+      <div class="qcm-actions"><button class="qcm-submit" type="button">Valider le QCM</button></div>
+    </div>
+  </section>
+  <div class="qcm-overlay" id="qcmOverlay" aria-hidden="true">
+    <div class="qcm-modal failure" role="dialog" aria-modal="true" aria-labelledby="qcmModalTitle">
+      <div class="qcm-modal-label">Validation à reprendre</div>
+      <h3 class="qcm-modal-title" id="qcmModalTitle">Résultat du QCM</h3>
+      <p class="qcm-modal-text">Le message de résultat apparaîtra ici.</p>
+      <div class="qcm-modal-hints" hidden="">
+        <h4 class="qcm-modal-hints-title">Pistes de relecture</h4>
+        <ul class="qcm-hints"></ul>
+      </div>
+      <div class="qcm-modal-actions">
+        <button class="qcm-retry" type="button">Reprendre</button>
+        <button class="qcm-close" type="button">Fermer</button>
+      </div>
+    </div>
+  </div>
+  <footer class="course-footer">
+    <div class="course-footer-left">Version 2026</div>
+    <div class="course-footer-right">© <a class="footer-author-link" href="droits.html">Anis Ghaieb</a> — Support pédagogique original — Tous droits réservés</div>
+  </footer>
+</main>
+<script src="assets/script.js"></script>
+</body>
+</html>
